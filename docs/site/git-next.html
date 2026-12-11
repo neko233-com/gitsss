@@ -3,84 +3,121 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>下载 git-next · 下一代 Git - GitSSS</title>
-  <link rel="stylesheet" href="style.css">
+  <meta name="description" content="下载 git-next，或跟着 Git 教学完成第一次提交、分支和协作。">
+  <title>git-next · 下载</title>
+  <link rel="stylesheet" href="git-next.css">
+  <script src="git-next.js" defer></script>
 </head>
 <body>
-  <header class="header">
-    <a class="header-logo" href="index.html"><span>git</span>sss</a>
-    <nav class="header-nav">
-      <a href="git-next.html">Git 客户端与终端</a>
-      <a href="getting-started.html">快速开始</a>
-      <a href="configuration.html">配置</a>
-      <a href="storage.html">存储</a>
-      <a href="migration.html">迁移</a>
-      <a href="actions.html">Actions</a>
-      <a href="development.html">开发</a>
-      <a href="virtualbox.html">vbox 验证</a>
-      <a href="https://github.com/neko233-com/gitsss">GitHub</a>
-    </nav>
+  <header class="site-header">
+    <div class="page-width header-inner">
+      <a class="brand" href="git-next.html"><span aria-hidden="true">›_</span> git-next</a>
+      <nav aria-label="git-next">
+        <a href="git-next.html" aria-current="page">下载</a>
+        <a href="git-next-tutorial.html">Git 教学</a>
+        <a href="index.html">GitSSS 文档</a>
+      </nav>
+      <a class="source-link" href="https://github.com/neko233-com/git-next">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
   </header>
 
-  <div class="layout">
-    <aside class="sidebar">
-      <div class="sidebar-section">
-        <div class="sidebar-heading">入门</div>
-        <a href="index.html">文档首页</a>
-        <a href="getting-started.html">快速开始</a>
-        <a href="configuration.html">配置参考</a>
-        <a href="enterprise.html">企业与组织</a>
-        <a href="identity-channels.html">第三方渠道接入</a>
-        <a href="collaboration.html">HTML Docs 与通知</a>
-        <a href="storage.html">存储与 Git LFS</a>
-      </div>
-      <div class="sidebar-section">
-        <div class="sidebar-heading">部署</div>
-        <a href="migration.html">从 Gitea 迁移</a>
-        <a href="actions.html">离线 Actions</a>
-        <a href="operations.html">运维指南</a>
-        <a href="virtualbox.html">vbox 验证</a>
-      </div>
-      <div class="sidebar-section">
-        <div class="sidebar-heading">开发</div>
-        <a href="development.html">开发指南</a>
-        <a href="architecture.html">架构设计</a>
-        <a href="workspace-centers.html">软件中心与研发统计</a>
-        <a href="extensions.html">扩展功能</a>
-        <a href="agents.html">Agent 协作</a>
-      </div>
-    </aside>
+  <main>
+    <section class="hero page-width" aria-labelledby="title">
+      <a class="release-link" href="https://github.com/neko233-com/git-next/releases/tag/v0.5.1"><span aria-hidden="true"></span> git-next v0.5.1 <b aria-hidden="true">↗</b></a>
+      <h1 id="title">熟悉的 Git<span>，</span><br class="hero-break">新的客户端<span>。</span></h1>
+      <p class="intro">一个用 Go 构建的独立 Git 命令行客户端，适用于 Windows、macOS 和 Linux。</p>
 
-    <main class="content">
-<h1>git-next：下一代 Git</h1>
-<p>继续使用熟悉的 <code>git</code> 命令，获得独立客户端、内置 LFS 与原生 Git-Terminal。</p>
-<p><a href="https://github.com/neko233-com/git-terminal/releases/tag/v0.2.0"><strong>下载 Windows 完整新版 MSI →</strong></a> · <a href="https://github.com/neko233-com/git-next/releases/latest">Linux / macOS 正式版</a></p>
-<p><a href="https://github.com/neko233-com/git-next/blob/main/README.md">安装与更新手册</a> · <a href="https://github.com/neko233-com/git-terminal/blob/main/README.md">Git-Terminal 手册</a></p>
-<h2>选择安装包</h2>
-<table><thead><tr><th>系统</th><th>附件名称（带版本前缀）</th></tr></thead><tbody>
-<tr><td>Windows x64</td><td><code>windows-x64.msi</code>；无管理员权限选 <code>windows-x64-user.msi</code></td></tr>
-<tr><td>Windows ARM64</td><td><code>windows-arm64.msi</code> 或 <code>windows-arm64-user.msi</code></td></tr>
-<tr><td>macOS Apple Silicon</td><td><code>macos-arm64.tar.gz</code></td></tr>
-<tr><td>Linux x64 / ARM64</td><td>对应架构的 <code>linux-*.tar.gz</code></td></tr>
-</tbody></table>
-<p>使用同一版本的 <code>SHA256SUMS</code> 校验。macOS 当前发布 ARM64 包；交叉打包不等于真实 Mac 运行验收。</p>
-<h2>Windows 安装与接管</h2>
-<p>关闭正在执行写操作的 Git / 终端，运行 MSI。组合包包含 git-next、内置 Git LFS、自有 Bash 和独立 Rust + GPUI Fast 的 Git-Terminal。机器版与用户版使用不同范围，不要混装。</p>
-<p>仓库、Git 配置、SSH 密钥、known_hosts 与凭据存储保留。接管与回滚由保护的迁移事务负责。安装后重开终端检查：</p>
-<pre>where.exe git
-git --version
-git language get
-git update check</pre>
-<p><code>git</code> 应首先解析到 git-next，版本行包含 <code>git-next</code>。已运行的应用可能保留旧 PATH，需要重开。界面语言可用 <code>git language set chinese</code>、<code>english</code> 或 <code>auto</code> 切换。</p>
-<h2>自动更新与跨平台 LF</h2>
-<p>更新器以官方 GitHub 元数据决定版本身份，并行比较官方与镜像下载路线，校验下载字节。镜像不决定版本身份。</p>
-<p>默认使用 LF 与规范化文本比较，避免纯换行符造成假改动。已有 .gitattributes、自定义 hooks、二进制和 LFS 规则保留，安装不改写历史。Unity / Tuanjie 文本资源可声明 <code>text eol=lf</code>；二进制资源不强制作为文本。</p>
-<h2>Git-Terminal</h2>
-<p>Ctrl+T 新建、Ctrl+W 关闭、Ctrl+Tab 切换。原生一体化标题栏含图标、拖动和系统窗口控制。本地支持 Bash、PowerShell、CMD，Bash 提供输入高亮、目录和分支提示。</p>
-<p>SSH 主机管理、SFTP 与远程监控的使用、认证和验证边界见 <a href="https://github.com/neko233-com/git-terminal/blob/main/README.md">独立终端手册及对应发布包</a>。客户端独立安装；GitSSS 服务端的 Git、SSH、数据库和存储目录不受下载客户端影响。</p>
-<h2>源码与验证</h2><p><a href="https://github.com/neko233-com/git-next">git-next 源码</a> · <a href="https://github.com/neko233-com/git-terminal">Git-Terminal 源码</a> · <a href="https://github.com/neko233-com/git-next/tree/main/docs/benchmarks">本地验收记录</a></p>
-<p>两者是 GitSSS 的同级 submodule，独立构建和验收。完整范围的本地回归与包校验通过后发布综合版本，不依赖 GitHub Actions。</p>
-<section class="card"><h2>Git-Terminal 0.2.0</h2><p><a href="https://github.com/neko233-com/git-terminal/releases/tag/v0.2.0">下载 SSH / SFTP / Linux 监控终端</a>。此组件更新保留 git-next 0.3.0 核心；已有安装使用匹配架构和 user/machine 范围的 MSI。Git 产品自动更新保持原有行为，此独立组件更新需手动安装。</p></section><p>使用 Git-Terminal 的 <code>tools/install_bundle.ps1 -Package MSI</code>，自动沿用原 MSI 源文件名，以 <code>REINSTALL=ALL REINSTALLMODE=vamus</code> 更新同版本配套文件，并保留原组件标识和许可文件。</p></main>
-  </div>
+      <div class="downloads" id="download">
+        <nav class="platform-tabs" aria-label="选择下载平台">
+          <a id="tab-windows" href="#windows">Windows</a>
+          <a id="tab-macos" href="#macos">macOS</a>
+          <a id="tab-linux" href="#linux">Linux</a>
+        </nav>
+
+        <section class="download-panel" id="windows" aria-labelledby="tab-windows">
+          <div class="actions">
+            <a class="button button-primary" id="windows-x64" href="https://github.com/neko233-com/git-next/releases/download/v0.5.1/git-next-0.5.1-go-windows-x64.msi"><span aria-hidden="true">↓</span> 下载 x64 MSI</a>
+          </div>
+          <p class="package-note" id="windows-note">系统级安装 · 需要管理员权限 · 未签名</p>
+          <p class="install-note">校验 MSI 后双击安装，再打开新的终端运行 <code>git --version</code>。</p>
+        </section>
+
+        <section class="download-panel" id="macos" aria-labelledby="tab-macos">
+          <div class="actions">
+            <a class="button" id="macos-arm64" href="https://github.com/neko233-com/git-next/releases/download/v0.5.1/git-next-0.5.1-go-macos-arm64.tar.gz"><span aria-hidden="true">↓</span> Apple 芯片 <small>ARM64</small></a>
+            <a class="button" id="macos-x64" href="https://github.com/neko233-com/git-next/releases/download/v0.5.1/git-next-0.5.1-go-macos-x64.tar.gz"><span aria-hidden="true">↓</span> Intel 芯片 <small>x64</small></a>
+          </div>
+          <p class="package-note">两个版本均为 <code>.tar.gz</code>，可在「关于本机」查看芯片。</p>
+          <p class="install-note">校验并解压后，将 <code>bin/git</code> 放入 PATH 上的目录。</p>
+        </section>
+
+        <section class="download-panel" id="linux" aria-labelledby="tab-linux">
+          <div class="actions">
+            <a class="button" id="linux-x64" href="https://github.com/neko233-com/git-next/releases/download/v0.5.1/git-next-0.5.1-go-linux-x64.tar.gz"><span aria-hidden="true">↓</span> 下载 x64</a>
+            <a class="button" id="linux-arm64" href="https://github.com/neko233-com/git-next/releases/download/v0.5.1/git-next-0.5.1-go-linux-arm64.tar.gz"><span aria-hidden="true">↓</span> 下载 ARM64</a>
+          </div>
+          <p class="package-note">两个版本均为 <code>.tar.gz</code>，运行 <code>uname -m</code> 查看架构。</p>
+          <p class="install-note">校验并解压后，将 <code>bin/git</code> 放入 PATH 上的目录。</p>
+        </section>
+
+        <div class="download-links">
+          <a href="https://github.com/neko233-com/git-next/releases/download/v0.5.1/SHA256SUMS">SHA-256 校验</a>
+          <a href="https://github.com/neko233-com/git-next/blob/v0.5.1/docs/INSTALLATION.md">安装与卸载</a>
+          <a href="https://github.com/neko233-com/git-next/releases">所有版本 <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <div class="page-width">
+      <figure class="terminal">
+        <figcaption><span class="window-controls" aria-hidden="true"><i></i><i></i><i></i></span>终端 / 查看改动</figcaption>
+        <div class="terminal-panes">
+          <div>
+            <p class="pane-title">工作区</p>
+            <pre><code><span class="prompt">$</span> git status --short
+ M README.md
+
+<span class="prompt">$</span> git diff --stat
+ README.md | 1 <span class="addition">+</span>
+ 1 file changed, 1 insertion(+)</code></pre>
+          </div>
+          <div>
+            <p class="pane-title">差异预览</p>
+            <pre><code><span class="prompt">$</span> git diff -- README.md
+<span class="context">@@ -1 +1,2 @@</span>
+ # Git 练习
+<span class="addition">+我的第一次 Git 修改。</span></code></pre>
+          </div>
+        </div>
+      </figure>
+    </div>
+
+    <section class="learn-section page-width" aria-labelledby="learn-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="learn-title">从第一次提交开始</h2>
+          <p>跟着命令练习，了解 Git 怎样记录和分享改动。</p>
+        </div>
+        <a class="button button-primary" href="git-next-tutorial.html">打开 Git 教学 <span aria-hidden="true">→</span></a>
+      </div>
+      <div class="learn-grid">
+        <a href="git-next-tutorial.html#first-commit"><code>git add</code><strong>暂存与提交</strong><span>把选定的改动保存到历史。</span></a>
+        <a href="git-next-tutorial.html#branches"><code>git switch</code><strong>分支与合并</strong><span>在分支上修改，再把成果合回主线。</span></a>
+        <a href="git-next-tutorial.html#remote"><code>git pull</code><strong>远端协作</strong><span>克隆仓库、同步改动和推送分支。</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-width footer-inner">
+      <a class="brand" href="git-next.html"><span aria-hidden="true">›_</span> git-next</a>
+      <nav aria-label="相关文档">
+        <a href="git-next-tutorial.html">Git 教学</a>
+        <a href="https://github.com/neko233-com/git-next/blob/v0.5.1/docs/COMPATIBILITY.md">兼容性</a>
+        <a href="https://github.com/neko233-com/git-terminal">Git-Terminal</a>
+        <a href="index.html">GitSSS 文档</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

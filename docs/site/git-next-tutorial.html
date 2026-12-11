@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="从零开始学习 Git，完成第一次提交、分支合并和远端协作。">
+  <title>git-next · Git 教学</title>
+  <link rel="stylesheet" href="git-next.css">
+  <script src="git-next.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="page-width header-inner">
+      <a class="brand" href="git-next.html"><span aria-hidden="true">›_</span> git-next</a>
+      <nav aria-label="git-next">
+        <a href="git-next.html">下载</a>
+        <a href="git-next-tutorial.html" aria-current="page">Git 教学</a>
+        <a href="index.html">GitSSS 文档</a>
+      </nav>
+      <a class="source-link" href="https://github.com/neko233-com/git-next">GitHub <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+
+  <main>
+    <div class="lesson-intro page-width">
+      <h1>Git 教学<span>。</span></h1>
+      <p class="intro">在一个空目录里完成首次提交，再练习分支、合并和远端协作。</p>
+      <a class="button button-primary" href="#setup">开始练习 <span aria-hidden="true">↓</span></a>
+    </div>
+
+    <div class="lesson-layout page-width">
+      <nav class="lesson-nav" aria-label="课程目录">
+        <a href="#setup">创建练习仓库</a>
+        <a href="#first-commit">完成第一次提交</a>
+        <a href="#branches">分支与合并</a>
+        <a href="#remote">克隆、拉取与推送</a>
+        <a href="#inspect">检查与取消暂存</a>
+      </nav>
+
+      <article class="lesson">
+        <section id="setup">
+          <h2>创建练习仓库</h2>
+          <p>先确认终端能执行 Git。如果还没安装，可以从 <a href="git-next.html#download">下载页</a>获取 git-next。请在有写权限的位置创建新的 <code>git-practice</code> 目录，把下面的姓名和邮箱替换成自己的信息。两项设置只作用于这个练习仓库。</p>
+          <div class="command">
+            <button class="copy-commands" type="button" hidden>复制命令</button>
+            <pre><code>git --version
+mkdir git-practice
+cd git-practice
+git init -b main
+git config user.name "Your Name"
+git config user.email "you@example.com"</code></pre>
+            <span class="copy-status" role="status"></span>
+          </div>
+        </section>
+
+        <section id="first-commit">
+          <h2>完成第一次提交</h2>
+          <p>用编辑器在练习目录里创建 <code>README.md</code>，写一行 <code># Git 练习</code> 后保存。工作区是你正在编辑的文件，暂存区记录你选中准备提交的改动，提交则把暂存区保存为一条历史。</p>
+          <div class="command">
+            <button class="copy-commands" type="button" hidden>复制命令</button>
+            <pre><code>git status --short
+git add README.md
+git diff --staged
+git commit -m "Add README"
+git log --oneline -1</code></pre>
+            <span class="copy-status" role="status"></span>
+          </div>
+          <p>最后一行应列出新的提交及 <code>Add README</code>。运行 <code>git status --short</code> 时，已提交且未再修改的 <code>README.md</code> 不会出现在列表里。git-next 初始化时生成的 <code>.editorconfig</code> 和 <code>.gitattributes</code> 可能仍显示为未跟踪。</p>
+        </section>
+
+        <section id="branches">
+          <h2>分支与合并</h2>
+          <p>新建并切换到 <code>docs/example</code> 分支。在 <code>README.md</code> 加一行新内容，保存后提交。切回 <code>main</code>，再合并分支。</p>
+          <div class="command">
+            <button class="copy-commands" type="button" hidden>复制命令</button>
+            <pre><code>git switch -c docs/example</code></pre>
+            <span class="copy-status" role="status"></span>
+          </div>
+          <div class="command">
+            <button class="copy-commands" type="button" hidden>复制命令</button>
+            <pre><code>git add README.md
+git commit -m "Expand Git notes"
+git switch main
+git merge --ff-only docs/example
+git log --oneline -2</code></pre>
+            <span class="copy-status" role="status"></span>
+          </div>
+          <p>这次练习只有分支向前提交，<code>--ff-only</code> 会把 <code>main</code> 移到同一个提交。真实协作中两边都可能有新提交，快进失败时先检查分支历史，再按团队约定处理。</p>
+        </section>
+
+        <section id="remote">
+          <h2>克隆、拉取与推送</h2>
+          <p>到练习目录以外的位置，使用有权限的团队仓库克隆地址替换示例 URL。<code>clone</code> 下载仓库，<code>pull --ff-only</code> 在可快进时同步当前分支，<code>push</code> 把本地分支发送到远端。</p>
+          <div class="command">
+            <button class="copy-commands" type="button" hidden>复制命令</button>
+            <pre><code>git clone https://git.example.com/team/project.git project
+cd project
+git pull --ff-only
+git switch -c docs/my-update</code></pre>
+            <span class="copy-status" role="status"></span>
+          </div>
+          <p>修改并保存 <code>README.md</code> 后提交。<code>origin</code> 是克隆时默认保存的远端名称。推送后可在 GitSSS 上为该分支创建合并请求。</p>
+          <div class="command">
+            <button class="copy-commands" type="button" hidden>复制命令</button>
+            <pre><code>git add README.md
+git commit -m "Update README"
+git push origin docs/my-update</code></pre>
+            <span class="copy-status" role="status"></span>
+          </div>
+        </section>
+
+        <section id="inspect">
+          <h2>检查与取消暂存</h2>
+          <p><code>git diff</code> 看未暂存的改动，<code>git diff --staged</code> 看即将提交的改动。如果误暂存了文件，用 <code>git restore --staged</code> 将它移出暂存区，文件里的编辑会保留。</p>
+          <div class="command">
+            <button class="copy-commands" type="button" hidden>复制命令</button>
+            <pre><code>git status --short
+git diff
+git diff --staged
+git restore --staged README.md</code></pre>
+            <span class="copy-status" role="status"></span>
+          </div>
+          <p class="lesson-links"><a href="https://git-scm.com/docs">Git 命令参考 ↗</a><a href="https://github.com/neko233-com/git-next/blob/v0.5.1/docs/COMPATIBILITY.md">git-next 兼容范围 ↗</a></p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="page-width footer-inner">
+      <a class="brand" href="git-next.html"><span aria-hidden="true">›_</span> git-next</a>
+      <nav aria-label="相关文档">
+        <a href="git-next.html">下载</a>
+        <a href="https://git-scm.com/book/zh/v2">Pro Git 中文手册</a>
+        <a href="index.html">GitSSS 文档</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
